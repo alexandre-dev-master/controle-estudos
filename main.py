@@ -6,12 +6,15 @@ def pausar_e_limpar():
     subprocess.run("clear", check=False)
 
 def cadastrar(itens):
-    item = input("Digite o item a ser cadastrado: ")
-    itens.append(item)
+    nome = input("Digite o nome: ")
+    unidade = input("Digite a unidade: ")
+    topico = {"Nome": nome, "Unidade": unidade}
+    itens.append(topico)
+    
     
 def listar(itens):
     for numero, item in enumerate(itens, start=1):
-        print(f"\n{numero}. {item}")
+        print(f"\n{numero}. {item["Nome"]} (unidade {item["Unidade"]})")
 def remover(itens):
     listar(itens)
     item = input("Digite o número do item que deseja remover: ")
