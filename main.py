@@ -12,24 +12,35 @@ def cadastrar(itens):
 def listar(itens):
     for numero, item in enumerate(itens, start=1):
         print(f"\n{numero}. {item}")
+def remover(itens):
+    listar(itens)
+    item = input("Digite o número do item que deseja remover: ")
+    if not item.isdigit():
+        print("Digite apenas números")
+    elif int(item) > len(itens) or int(item) <= 0:
+        print (f"Digite um número de 1 a {len(itens)}")
+    else:
+        itens.pop(int(item)-1)
+
 def main():
     opc = ""
     itens = []
-    while (opc != "3"):
-        print("1- Cadastrar\n2- Listar\n3- Sair\n")
+    while (opc != "4"):
+        print("1- Cadastrar\n2- Listar\n3- Remover item\n4- Sair\n")
         opc = input()
         match opc: 
             case "1":
                 cadastrar(itens)
-                pausar_e_limpar()
             case "2":
                 listar(itens)
-                pausar_e_limpar()
             case "3":
-                pausar_e_limpar()
+                remover(itens)
+            case "4":
+                pass
             case _:
                 print("Digite uma opção válida")
-                pausar_e_limpar()
+
+        pausar_e_limpar()       
 
 if __name__ == "__main__":
     main()
