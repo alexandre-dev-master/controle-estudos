@@ -8,7 +8,6 @@ def pausar_e_limpar():
 def cadastrar(itens):
     item = input("Digite o item a ser cadastrado: ")
     itens.append(item)
-    return itens
     
 def listar(itens):
     for numero, item in enumerate(itens, start=1):
@@ -21,7 +20,7 @@ def main():
         opc = input()
         match opc: 
             case "1":
-                itens = cadastrar(itens)
+                cadastrar(itens)
                 pausar_e_limpar()
             case "2":
                 listar(itens)
