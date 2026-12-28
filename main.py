@@ -25,6 +25,15 @@ def remover(itens):
     else:
         itens.pop(int(item)-1)
 
+def agrupar_por_unidade(itens):
+    grupos = {}
+    for item in itens:
+        chave = item["Unidade"]
+        if chave not in grupos:
+            grupos[chave] = []
+        grupos[chave].append(item["Nome"])
+    return grupos
+
 def main():
     opc = ""
     itens = []
