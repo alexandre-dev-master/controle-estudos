@@ -1,4 +1,5 @@
 import subprocess
+import json
 
 
 def pausar_e_limpar():
@@ -10,12 +11,14 @@ def cadastrar(itens):
     unidade = pedir_unidade()
     topico = {"Nome": nome, "Unidade": unidade}
     itens.append(topico)
+    salvar_itens(itens)
+    
     
     
 def listar(itens):
     for numero, item in enumerate(itens, start=1):
         print(f"\n{numero}. {item["Nome"]} (unidade {item["Unidade"]})")
-        
+
 def remover(itens):
     if not itens:
         print("Não há tópicos a serem removidos")
@@ -31,10 +34,20 @@ def remover(itens):
             print(f"Digite um número de 1 a {len(itens)}")
             continue
         itens.pop(numero - 1)
+        salvar_itens(itens)
         return
 
-            
+def salvar_itens(itens):
+    with open("itens.json", "w", encoding="utf-8") as arquivo:
+        json.dump(itens, arquivo, ensure_ascii=False, indent=2)
 
+def carregar():
+    try:
+        with open("itens.json", "r", encoding="utf-8") as arquivo:
+            itens = json.load(arquivo)
+        return itens
+    except FileNotFoundError:
+        return []
 def agrupar_por_unidade(itens):
     grupos = {}
     for item in itens:
@@ -75,7 +88,7 @@ def pedir_nome():
     
 def main():
     opc = ""
-    itens = []
+    itens = carregar()
     while (opc != "4"):
         print("1- Cadastrar\n2- Listar\n3- Remover item\n4- Sair\n")
         opc = input()
