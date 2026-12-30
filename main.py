@@ -6,7 +6,7 @@ def pausar_e_limpar():
     subprocess.run("clear", check=False)
 
 def cadastrar(itens):
-    nome = input("Digite o nome: ")
+    nome = pedir_nome()
     unidade = pedir_unidade()
     topico = {"Nome": nome, "Unidade": unidade}
     itens.append(topico)
@@ -50,6 +50,19 @@ def validar_unidade(unidade):
     if not(0 <= unidade <= 10):
         raise ValueError("A unidade deve estar entre 0 e 10")
 
+def validar_nome(nome):
+    if not nome.strip():
+        raise ValueError("Digite um nome válido")
+def pedir_nome():
+    while True:
+        try:
+            nome = input("Digite o nome: ")
+            validar_nome(nome)
+        except ValueError as erro:
+            print(erro)
+        else:
+            return nome.strip()
+    
 def main():
     opc = ""
     itens = []
