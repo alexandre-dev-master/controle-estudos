@@ -15,15 +15,25 @@ def cadastrar(itens):
 def listar(itens):
     for numero, item in enumerate(itens, start=1):
         print(f"\n{numero}. {item["Nome"]} (unidade {item["Unidade"]})")
+        
 def remover(itens):
-    listar(itens)
-    item = input("Digite o número do item que deseja remover: ")
-    if not item.isdigit():
-        print("Digite apenas números")
-    elif int(item) > len(itens) or int(item) <= 0:
-        print (f"Digite um número de 1 a {len(itens)}")
-    else:
-        itens.pop(int(item)-1)
+    if not itens:
+        print("Não há tópicos a serem removidos")
+        return
+    while True:
+        listar(itens)
+        try:
+            numero = int(input("Digite o número do item que deseja remover: "))
+        except ValueError:
+            print("Digite um número inteiro")
+            continue
+        if not 1 <= numero <= len(itens):
+            print(f"Digite um número de 1 a {len(itens)}")
+            continue
+        itens.pop(numero - 1)
+        return
+
+            
 
 def agrupar_por_unidade(itens):
     grupos = {}
