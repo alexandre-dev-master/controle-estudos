@@ -7,7 +7,7 @@ def pausar_e_limpar():
 
 def cadastrar(itens):
     nome = input("Digite o nome: ")
-    unidade = input("Digite a unidade: ")
+    unidade = pedir_unidade()
     topico = {"Nome": nome, "Unidade": unidade}
     itens.append(topico)
     
@@ -33,6 +33,22 @@ def agrupar_por_unidade(itens):
             grupos[chave] = []
         grupos[chave].append(item["Nome"])
     return grupos
+
+def pedir_unidade():
+    while True:
+        try:
+            unidade = int(input("Djgite a unidade: "))
+            try:
+                validar_unidade(unidade)
+                return unidade
+            except ValueError as erro:
+                print(erro)
+        except ValueError:
+            print("Digite um número inteiro")
+
+def validar_unidade(unidade):
+    if not(0 <= unidade <= 10):
+        raise ValueError("A unidade deve estar entre 0 e 10")
 
 def main():
     opc = ""
